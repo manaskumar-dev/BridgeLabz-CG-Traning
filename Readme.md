@@ -134,7 +134,22 @@ public class Main {
 
     }
 }
-ques 3 18 dec -
+Q3 – 18 December 2026 – Calendar Next-Day Date Rollover Calculator
+Scenario
+Before sending scheduled reminder letters at Meridian Bank, clerk Vikram checks what tomorrow's exact calendar date will be from any given day, month, and year.
+
+The program must correctly handle:
+- 31-day months.
+- 30-day months.
+- February with 28 days or 29 days during a leap year.
+- December 31 rolling over to January 1 of the next year.
+Problem Requirement
+Calculate the exact next calendar date based on the given day, month, and year.
+- Month Length Rule: Handle 31-day months, 30-day months, and leap-year February.
+- Leap Year: February has 29 days in a leap year and 28 days otherwise.
+- Year Rollover: December 31 moves to January 1 of the following year.
+
+my sol- 
 import java.util.*;
 public class Calendar_NextDay_Date_Rollover_Calculator {
     public static void main(String[] args) {
@@ -186,8 +201,65 @@ public class Calendar_NextDay_Date_Rollover_Calculator {
         System.out.print(day+"-"+mon+"-"+yer);
     }
 }
-ques 4 18 dec - 
-yet to be done---
+Q4 – 18 December 2026 – Clock Angle Between Hour and Minute Hands
+Scenario
+At Heritage Clockmakers, apprentice Karan checks the accuracy of large lobby analog clocks by calculating the smaller angle in degrees between the hour hand and the minute hand at any given time (such as 3:30).
+
+The minute hand moves 6 degrees per minute, while the hour hand moves 30 degrees per hour plus 0.5 degrees per minute.
+
+Calculate and display the smaller angle between the two clock hands.
+
+Hand Positions:
+- Hour Angle = (Hour % 12) × 30 + Minute × 0.5
+- Minute Angle = Minute × 6
+Smaller Angle:
+- Calculate the absolute difference between both angles.
+- If the difference is greater than 180 degrees, subtract it from 360.
+Problem Requirement
+Compute the smaller angle (between 0 and 180 degrees) between the hour and minute hands for a given hour and minute.
+
+my sol - 
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Take time input in H:MM format
+        System.out.print("Enter Time (H:MM): ");
+        String[] time = sc.next().split(":");
+
+        // Extract hour and minute from the input
+        int hour = Integer.parseInt(time[0]);
+        int minute = Integer.parseInt(time[1]);
+
+        // Calculate the hour hand angle
+        // Hour hand moves 30 degrees per hour and 0.5 degrees per minute
+        double hourAngle = (hour % 12) * 30 + minute * 0.5;
+
+        // Calculate the minute hand angle
+        // Minute hand moves 6 degrees per minute
+        double minuteAngle = minute * 6;
+
+        // Calculate the absolute difference between both hand angles
+        double smallerAngle = Math.abs(hourAngle - minuteAngle);
+
+        // If the angle is greater than 180, subtract it from 360
+        // to get the smaller angle
+        if (smallerAngle > 180) {
+            smallerAngle = 360 - smallerAngle;
+        }
+
+        // Display the smaller angle with one decimal place
+        System.out.printf("Smaller Hand Angle at %d:%02d -> %.1f degrees%n",
+                hour, minute, smallerAngle);
+
+        sc.close();
+    }
+}
+
 
 ques 5 19 dec - 5. Three-Factor Loan Approval Risk Tier Screener
 Scenario
@@ -227,4 +299,239 @@ public class fifth{
         System.out.println("Loan Decision: " + decision);
     }
 }
+
+Q6 – 19 December 2026 – Hotel Room Tariff With Season, Weekend & Breakfast Rules
+Scenario
+At LakeView Resort, different room types have different nightly base rates:
+- Standard ('S') = ₹2,500
+- Deluxe ('D') = ₹4,000
+- Suite ('U') = ₹7,000
+Additional charges:
+- Peak season adds 25% to the base room rate.
+- Weekend stay adds ₹500 per night.
+- Breakfast adds ₹350 per night.
+Calculate the total bill for the given number of nights.
+Problem Requirement
+Calculate the total hotel charges based on room type, peak season, weekend stay, and breakfast selection.
+
+my sol - 
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Initialize scanner for user input
+        Scanner sc = new Scanner(System.in);
+
+        // Take room type as user input
+        System.out.print("Enter Room Type (S/D/U): ");
+        char room = sc.next().toUpperCase().charAt(0);
+
+        // Take number of nights
+        System.out.print("Enter the number of nights: ");
+        int nights = sc.nextInt();
+
+        // Take peak season input
+        System.out.print("Peak Season (Yes/No): ");
+        String peak = sc.next();
+
+        // Convert Yes/No into boolean
+        boolean peakseason = peak.equalsIgnoreCase("yes");
+
+        // Take weekend input
+        System.out.print("Weekend Stay (Yes/No): ");
+        String weekend = sc.next();
+
+        boolean weekendstay = weekend.equalsIgnoreCase("yes");
+
+        // Take breakfast input
+        System.out.print("Breakfast Included (Yes/No): ");
+        String breakfast = sc.next();
+
+        boolean breakfastinclude = breakfast.equalsIgnoreCase("yes");
+
+        // Initialize base charge
+        double basecharge = 0;
+
+        // Check room type and assign base charge
+        if (room == 'S') {
+            basecharge = 2500;
+        }
+        else if (room == 'D') {
+            basecharge = 4000;
+        }
+        else if (room == 'U') {
+            basecharge = 7000;
+        }
+        else {
+            System.out.println("Invalid Room Type");
+            sc.close();
+            return;
+        }
+
+        // Initialize nightly charge with base charge
+        double nightlycharge = basecharge;
+
+        // Apply 25% extra charge during peak season
+        if (peakseason) {
+            nightlycharge *= 1.25;
+        }
+
+        // Add weekend fee of Rs 500 per night
+        if (weekendstay) {
+            nightlycharge += 500;
+        }
+
+        // Add breakfast fee of Rs 350 per night
+        if (breakfastinclude) {
+            nightlycharge += 350;
+        }
+
+        // Calculate total charge for all nights
+        double totalcharge = nightlycharge * nights;
+
+        // Display nightly rate and total bill
+        System.out.printf("Nightly Rate : Rs %.2f%n", nightlycharge);
+        System.out.printf("%d-Night Total: Rs %.2f%n", nights, totalcharge);
+
+        sc.close();
+    }
+}
+Q7 – 19 December 2026 – Quadratic Equation Roots Nature and Value Finder
+Scenario
+At an engineering institute, tutor Kabir checks quadratic equations of the form:
+\[
+ax^2+bx+c=0
+\]
+
+The program calculates the discriminant to determine the nature of the roots.
+
+The discriminant tells us whether the equation has:
+- Two distinct real roots (D > 0).
+- One repeated real root (D = 0).
+- No real roots (D < 0).
+Problem Requirement
+- Calculate discriminant using the formula \(D=b^2-4ac\).
+- Check whether a is zero. If yes, it is not a quadratic equation.
+- If D > 0, calculate two real roots.
+- If D = 0, calculate one repeated root.
+- If D < 0, print Complex (No Real Roots).
+- Display root values up to two decimal places.
+
+my sol - 
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Take user input for coefficients a, b and c
+        double a = sc.nextDouble();
+        double b = sc.nextDouble();
+        double c = sc.nextDouble();
+
+        // Check if value of a is 0 or not
+        // If yes, quadratic equation cannot be formed
+        if (a == 0) {
+            System.out.println("Not a quadratic equation");
+            return;
+        }
+
+        // Calculate discriminant using the formula b*b - 4*a*c
+        double d = (b * b) - (4 * a * c);
+
+        // Check if discriminant has two roots, one repeating root or no real roots
+        if (d > 0) {
+
+            // If two roots exist, calculate both using the given formula
+            double root1 = (-b + Math.sqrt(d)) / (2 * a);
+            double root2 = (-b - Math.sqrt(d)) / (2 * a);
+
+            System.out.printf("Discriminant: %.2f | Nature: Two Real Roots%n", d);
+            System.out.printf("Root 1: %.2f | Root 2: %.2f%n", root1, root2);
+
+        }
+        else if (d == 0) {
+
+            // If one repeated root exists, calculate it using the formula
+            double root = -b / (2 * a);
+
+            System.out.printf("Discriminant: %.2f | Nature: One Repeated Root | Root: %.2f%n", d, root);
+
+        }
+        else {
+
+            // If discriminant is negative, no real roots exist
+            System.out.printf("Discriminant: %.2f | Nature: Complex (No Real Roots)%n", d);
+
+        }
+
+        sc.close();
+    }
+}
+
+
+Q8 – 19 December 2026 – Warehouse Four-Corner Overlap Rectangle Checker
+Scenario
+At MegaBay Storage, floor planner Sanjay checks whether two rectangular storage zones overlap on a warehouse floor.
+
+Each rectangle is defined using two coordinates:
+- Bottom-left coordinate (x1, y1)
+- Top-right coordinate (x2, y2)
+The program needs to check whether the two rectangles overlap and calculate the overlapping area if they do.
+Problem Requirement
+- Calculate overlapping width using min(x2, x4) - max(x1, x3).
+- Calculate overlapping height using min(y2, y4) - max(y1, y3).
+- If both width and height are greater than zero, overlap exists.
+- Calculate overlapping area using width × height.
+my sol - 
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Take user input for Zone 1 coordinates
+        // It can be done using arrays also, but then we have to track array indexes
+        System.out.println("Enter the values of Zone 1: ");
+
+        int x1 = sc.nextInt();
+        int y1 = sc.nextInt();
+        int x2 = sc.nextInt();
+        int y2 = sc.nextInt();
+
+        // Take user input for Zone 2 coordinates
+        System.out.println("Enter the values of Zone 2: ");
+
+        int x3 = sc.nextInt();
+        int y3 = sc.nextInt();
+        int x4 = sc.nextInt();
+        int y4 = sc.nextInt();
+
+        // Calculate overlapping width and height using the given formula
+        int width = Math.min(x2, x4) - Math.max(x1, x3);
+        int height = Math.min(y2, y4) - Math.max(y1, y3);
+
+        // Check if overlap exists by checking width > 0 and height > 0
+        if (width > 0 && height > 0) {
+
+            // Calculate overlapping area using width * height
+            int area = width * height;
+
+            System.out.printf("Zones Overlap: Yes | Overlap Area: %d sq.m%n", area);
+
+        }
+        else {
+            System.out.println("Zones Overlap: No");
+        }
+
+        sc.close();
+    }
+}
+
 
