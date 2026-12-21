@@ -64,7 +64,7 @@ Sample Input
 Zone: 'E' | Weight: 60 kg | Hazardous: Yes | Priority: Yes
 Sample Output
 Zone Base Charge  : Rs 1080.00 Heavy Fee (10%)   : Rs 108.00 Hazard Escort Fee : Rs 500.00 Priority Total    : Rs 2110.00
-explain me this
+
 
 
 my sol - 
