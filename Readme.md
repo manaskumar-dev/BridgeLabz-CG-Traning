@@ -69,6 +69,7 @@ Zone Base Charge  : Rs 1080.00 Heavy Fee (10%)   : Rs 108.00 Hazard Escort Fee :
 
 my sol - 
 
+
 import java.util.Scanner;
 
 public class Main {
@@ -90,23 +91,18 @@ public class Main {
 
         double rate = 0;
 
-        switch (zone) {
-            case 'N':
-                rate = 12;
-                break;
-            case 'S':
-                rate = 15;
-                break;
-            case 'E':
-                rate = 18;
-                break;
-            case 'W':
-                rate = 14;
-                break;
-            default:
-                System.out.println("Invalid Zone");
-                sc.close();
-                return;
+        if (zone == 'N') {
+            rate = 12;
+        } else if (zone == 'S') {
+            rate = 15;
+        } else if (zone == 'E') {
+            rate = 18;
+        } else if (zone == 'W') {
+            rate = 14;
+        } else {
+            System.out.println("Invalid Zone");
+            sc.close();
+            return;
         }
 
         double baseCharge = weight * rate;
@@ -127,13 +123,15 @@ public class Main {
             total = total * 1.25;
         }
 
-        System.out.printf("Zone Base Charge  : Rs %.2f%n", baseCharge);
-        System.out.printf("Heavy Fee (10%%)   : Rs %.2f%n", heavyFee);
-        System.out.printf("Hazard Escort Fee : Rs %.2f%n", hazardFee);
-        System.out.printf("Priority Total    : Rs %.2f%n", total);
+        System.out.println("Zone Base Charge  : Rs+ baseCharge);
+        System.out.println("Heavy Fee (10%%)   : Rs+ heavyFee);
+        System.out.println("Hazard Escort Fee : Rs +hazardFee);
+        System.out.println("Priority Total    : Rs +total);
 
+        sc.close();
     }
 }
+
 Q3 – 18 December 2026 – Calendar Next-Day Date Rollover Calculator
 Scenario
 Before sending scheduled reminder letters at Meridian Bank, clerk Vikram checks what tomorrow's exact calendar date will be from any given day, month, and year.
