@@ -148,57 +148,67 @@ Calculate the exact next calendar date based on the given day, month, and year.
 - Year Rollover: December 31 moves to January 1 of the following year.
 
 my sol- 
-import java.util.*;
-public class Calendar_NextDay_Date_Rollover_Calculator {
+
+import java.util.Scanner;
+
+public class Main {
     public static void main(String[] args) {
-        HashSet<Integer> thirtyOne = new HashSet<>();
-        Collections.addAll(thirtyOne, 1, 3, 5, 7, 8, 10, 12);
 
         Scanner sc = new Scanner(System.in);
-        String date = sc.nextLine();
 
-        int day = Integer.parseInt(date.substring(0,2));
-        int mon = Integer.parseInt(date.substring(3,5));
-        int yer = Integer.parseInt(date.substring(6));
+        System.out.print("Enter day: ");
+        int day = sc.nextInt();
 
-        if(mon == 2){
-            if(yer%4!=0){
-                if(day==28){
-                    day = 01;
-                    mon = 03;
-                }else{
-                    day++;
-                }
-            }else{
-                if(day==29){
-                    day = 01;
-                    mon = 03;
-                }else{
-                    day++;
-                }
+        System.out.print("Enter month: ");
+        int month = sc.nextInt();
+
+        System.out.print("Enter year: ");
+        int year = sc.nextInt();
+
+        int days = 0;
+
+        if (month == 1 || month == 3 || month == 5 || month == 7 ||
+            month == 8 || month == 10 || month == 12) {
+            days = 31;
+        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+            days = 30;
+        } else if (month == 2) {
+            if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) {
+                days = 29;
+            } else {
+                days = 28;
             }
-        }else if(thirtyOne.contains(mon)){
-            if(day == 31){
-                day = 1;
-                mon++;
-            }else{
-                day++;
-            }
-        }else{
-            if(day == 30){
-                day = 1;
-                mon++;
-            }else{
-                day++;
+        } else {
+            System.out.println("Invalid month");
+            sc.close();
+            return;
+        }
+
+        if (day < 1 || day > days) {
+            System.out.println("Invalid date");
+            sc.close();
+            return;
+        }
+
+        if (day < days) {
+            day++;
+        } else {
+            day = 1;
+
+            if (month == 12) {
+                month = 1;
+                year++;
+            } else {
+                month++;
             }
         }
-        if(mon>12){
-            mon = 1;
-            yer++;
-        }
-        System.out.print(day+"-"+mon+"-"+yer);
+
+        System.out.printf("Next Date: %02d-%02d-%d", day, month, year);
+
+        sc.close();
     }
 }
+
 Q4 – 18 December 2026 – Clock Angle Between Hour and Minute Hands
 Scenario
 At Heritage Clockmakers, apprentice Karan checks the accuracy of large lobby analog clocks by calculating the smaller angle in degrees between the hour hand and the minute hand at any given time (such as 3:30).
