@@ -538,8 +538,234 @@ public class Main {
             System.out.println("Zones Overlap: No");
         }
 
+
+
         sc.close();
     }
 }
+Day 3 – Java Programming
+Date: 21 December 2026
+Question 9: Smart Thermostat Seasonal Energy Mode Selector
+Scenario:
+
+At GreenTower Offices, the facility panel selects an air-conditioning mode from season ('S' = Summer, 'W' = Winter) and current room temperature in Celsius.
+
+Summer:
+- Above 28°C → High Cool
+- 23°C–28°C → Eco Cool
+- Below 23°C → Fan Only
+Winter:
+- Below 16°C → High Heat
+- 16°C–22°C → Eco Heat
+- Above 22°C → Fan Only
+Determine the active mode for Summer at 26°C and display the recommended target temperature.
+
+Problem Requirements:
+1. Season Choice: Branch cleanly on 'S' (Summer) vs 'W' (Winter).
+2. Temperature Thresholds: Apply the matching cooling/heating temperature ranges.
+3. Display the active thermostat mode.
+my sol -
+
+package Day3;
+
+import java.util.*;
+
+public class mode {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        char s = Character.toUpperCase(sc.next().charAt(0));
+        int t = sc.nextInt();
+
+        String ans;
+
+        if (s == 'S') {
+            if (t > 28) {
+                ans = "High Cool";
+            } else if (t >= 23) {
+                ans = "Eco Cool";
+            } else {
+                ans = "Fan Only";
+            }
+
+            System.out.println("Season: Summer | Temp: " + t + " C -> Mode: " + ans);
+        }
+        else if (s == 'W') {
+            if (t < 16) {
+                ans = "High Heat";
+            } else if (t <= 22) {
+                ans = "Eco Heat";
+            } else {
+                ans = "Fan Only";
+            }
+
+            System.out.println("Season: Winter | Temp: " + t + " C -> Mode: " + ans);
+        }
+        else {
+            System.out.println("Invalid Season");
+        }
+    }
+}
+
+
+Day 3 – Java Programming
+Date: 21 December 2026
+Question 10: Combined Access Rights Checker (View, Edit, Delete)
+Scenario:
+
+At ArchiveVault, compact numeric permission masks encode three rights inside a single number:
+- 1 = View
+- 2 = Edit
+- 4 = Delete
+For example, permission code 5 combines View (1) and Delete (4).
+
+Test the permission code against each right independently using paired number-flag checks and print Yes/No beside each right.
+
+Problem Requirements:
+1. Flag Weights: View = 1, Edit = 2, Delete = 4.
+2. Separate Checks: Report Yes or No for View, Edit, and Delete independently.
+3. Decode numeric permission flags using paired number-flag checks.
+
+my sol - 
+
+package Day3;
+
+import java.util.*;
+
+public class accessrightschecker {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int code = sc.nextInt();
+
+        String view = "No";
+        String edit = "No";
+        String delete = "No";
+
+        if (code >= 4) {
+            delete = "Yes";
+            code = code - 4;
+        }
+
+        if (code >= 2) {
+            edit = "Yes";
+            code = code - 2;
+        }
+
+        if (code >= 1) {
+            view = "Yes";
+            code = code - 1;
+        }
+
+        System.out.println("Code 5 -> View: " + view + " | Edit: " + edit + " | Delete: " + delete);
+    }
+}
+
+Day 3 – Java Programming
+Date: 21 December 2026
+Question 11: University Ending Score & Honors Standing Converter
+Scenario:
+
+At Meridian Institute, ending standing combines 3 numeric subject marks (out of 100) into a percentage, converts the percentage to a 10-point score (percentage / 10.0), and checks honors:
+- Score >= 8.5 earns First Division with Distinction, only if every single subject mark is >= 50.
+- Score >= 6.0 earns First Division.
+- Score >= 4.0 earns Pass.
+- Below 4.0 (or any subject mark below 40) earns Fail.
+Evaluate subject marks 92, 88, and 90 and display percentage, 10-point score, and ending standing.
+
+Problem Requirements:
+1. Subject Floor: Any subject strictly below 40 forces 'Fail' regardless of average.
+2. Honors Floor: Distinction requires a 10-point score >= 8.5 AND every subject >= 50.
+3. Convert 3 subject marks to percentage, 10-point score, and academic standing while obeying subject floors.
+
+my sol - 
+
+package Day3;
+
+import java.util.*;
+
+public class score {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+
+        double avg = (a + b + c) / 3.0;
+        double cgpa = avg / 10;
+
+        String result;
+
+        if (a < 40 || b < 40 || c < 40) {
+            result = "Fail";
+        }
+        else if (cgpa >= 8.5 && a >= 50 && b >= 50 && c >= 50) {
+            result = "First Division with Distinction";
+        }
+        else if (cgpa >= 6) {
+            result = "First Division";
+        }
+        else if (cgpa >= 4) {
+            result = "Pass";
+        }
+        else {
+            result = "Fail";
+        }
+
+        System.out.printf("Percentage: %.2f%% | Score: %.2f/10 | Standing: %s", avg, cgpa, result);
+    }
+}
+
+Day 3 – Java Programming
+Date: 21 December 2026
+Question 12: Water Supply Meter Tiered Commercial Bill
+Scenario:
+
+CityWater bills shops according to their water consumption in kiloliters (kL):
+- 0–20 kL → ₹15 per kL
+- 21–50 kL → ₹28 per kL
+- Above 50 kL → ₹42 per kL
+Shops using under 15 kL receive a ₹100 conservation rebate, while shops exceeding 60 kL pay a 12% water-stress levy on the usage charge.
+
+Calculate the water bill for a restaurant consuming 65 kL for the current month.
+
+Problem Requirements:
+1. Progressive Slabs: First 20 kL at ₹15, next 30 kL at ₹28, and remaining consumption at ₹42.
+2. Rebate: Consumption below 15 kL receives a ₹100 deduction.
+3. Levy: Consumption above 60 kL attracts a 12% levy on the usage charge.
+4. Calculate and display the usage charge, levy, and final bill.
+my sol - 
+
+package Day3;
+
+import java.util.*;
+
+public class water {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int a = sc.nextInt();
+
+        double bill = a <= 20 ? a * 15 :
+                      a <= 50 ? 20 * 15 + (a - 20) * 28 :
+                      20 * 15 + 30 * 28 + (a - 50) * 42;
+
+        double levy = 0;
+
+        if (a < 15) {
+            bill = bill - 100;
+        }
+        else if (a > 60) {
+            levy = bill * 0.12;
+        }
+
+        double total = bill + levy;
+
+        System.out.println("Usage Charge: Rs " + bill + " | Levy (12%): Rs " + levy + " | Total: Rs " + total);
+    }
+}
+
+
 
 
