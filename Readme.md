@@ -766,6 +766,426 @@ public class water {
     }
 }
 
+Day 4 /*13. Exact Change Coin & Note Minimum Breakdown
+Scenario
+At Central Metro Vending, customers insert large notes and expect exact change in the fewest Indian notes/coins from Rs 500, 200, 100, 50, 20, 10, 5, 2, and 1.
+Compute change owed when a passenger pays Rs 2000 for a Rs 637 ticket and display the count of each note and coin handed back.
+1. Change Owed: Paid amount minus ticket fare.
+2. Greedy Division: Divide and take remainder sequentially from Rs 500 down to Re 1.
+Problem Requirement
+Calculate exact change from Rs 2000 minus Rs 637 broken into standard Rupee denominations.
+Sample Input
+
+
+Paid: Rs 2000 | Ticket Fare: Rs 637
+Sample Output
+
+
+Change Owed: Rs 1363
+500x2 | 200x1 | 100x1 | 50x1 | 10x1 | 2x1 | 1x1
+
+
+what can be the easiest approach */
+/*
+13. Exact Change Coin & Note Minimum Breakdown
+
+Scenario:
+Calculate the change owed when a passenger pays Rs 2000
+for a ticket costing Rs 637.
+
+Approach:
+1. Subtract ticket fare from paid amount.
+2. Store denominations in descending order.
+3. Divide change by each denomination to get the count.
+4. Use modulus to calculate the remaining amount.
+5. Print the denomination and its count.
+*/
+
+public class Change {
+    public static void main(String[] args) {
+
+        int paid = 2000;
+        int fare = 637;
+        int change = paid - fare;
+
+        int[] notes = {500, 200, 100, 50, 20, 10, 5, 2, 1};
+
+        System.out.println("Change Owed: Rs " + change);
+
+        for (int i = 0; i < notes.length; i++) {
+
+            int count = change / notes[i];
+
+            if (count > 0) {
+                System.out.print(notes[i] + "x" + count + " | ");
+            }
+
+            change = change % notes[i];
+        }
+    }
+}
+Day 4 , ques 14
+/*14. Train Arrival 24-Hour Time Addition With Day Wrap
+Scenario
+Station announcer Meera adds a train's travel duration (in minutes) onto its departure time (24-hour HH and MM) to announce the exact arrival clock time and note how many days later it arrives.
+Starting at 22:45 with a 195-minute journey, compute exact arrival day offset and HH:MM.
+1. Convert to Total Minutes: (hour * 60 + minute) + duration.
+2. Wrap Days: Days ahead = total / 1440; remaining minutes split back into HH and MM.
+Problem Requirement
+Add travel minutes onto a 24-hour departure time and compute arrival time and day rollover.
+Sample Input
+Departure: 22:45 | Travel Duration: 195 minutes
+Sample Output
+Arrival Time: 02:00 (+1 day) */
+
+my sol - 
+package Day4;
+
+import java.util.Scanner;
+
+public class fooddeliverypriority {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String express = sc.next();
+        String hotFood = sc.next();
+        String vip = sc.next();
+        int distance = sc.nextInt();
+
+        int score = 0;
+        String tier;
+
+        if (express.equalsIgnoreCase("yes")) {
+            score += 30;
+        }
+
+        if (hotFood.equalsIgnoreCase("yes")) {
+            score += 20;
+        }
+
+        if (vip.equalsIgnoreCase("yes")) {
+            score += 40;
+        }
+
+        if (distance > 10) {
+            score += 10;
+        }
+
+        if (score >= 80) {
+            tier = "Tier-1 High Priority";
+        } else if (score >= 40) {
+            tier = "Tier-2 Medium Priority";
+        } else {
+            tier = "Tier-3 Normal Priority";
+        }
+
+        System.out.println("Priority Score: " + score);
+        System.out.println("Tier: " + tier);
+
+        sc.close();
+    }
+}
+Day 4 ques 15 
+/*
+14. Food Delivery Priority Score Assigner
+
+Scenario:
+At QuickBite Delivery, the supervisor calculates a priority
+score for every order before assigning a delivery partner.
+
+The priority score is calculated using the following rules:
+
+1. Express delivery adds 30 points.
+2. Hot food adds 20 points.
+3. VIP customer adds 40 points.
+4. Delivery distance over 10 km adds 10 points.
+
+Based on the total priority score, assign a delivery category:
+
+- Score >= 80: "Tier-1 High Priority"
+- Score >= 40: "Tier-2 Medium Priority"
+- Score < 40: "Tier-3 Normal Priority"
+
+Problem Requirement:
+Calculate the total priority score based on the order
+details and display the corresponding priority category.
+
+Sample Input:
+Express: Yes
+Hot Food: Yes
+VIP Customer: Yes
+Distance: 15 km
+
+Sample Output:
+Priority Score: 100 | Tier: Tier-1 High Priority
+*/
+my sol -
+package Day4;
+
+import java.util.Scanner;
+
+public class fooddeliverypriority {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Express (Yes/No): ");
+        String express = sc.next();
+
+        System.out.print("Hot Food (Yes/No): ");
+        String hotFood = sc.next();
+
+        System.out.print("VIP Customer (Yes/No): ");
+        String vip = sc.next();
+
+        System.out.print("Distance: ");
+        int distance = sc.nextInt();
+
+        int score = 0;
+        String tier;
+
+        if (express.equalsIgnoreCase("yes")) {
+            score = score + 30;
+        }
+
+        if (hotFood.equalsIgnoreCase("yes")) {
+            score = score + 20;
+        }
+
+        if (vip.equalsIgnoreCase("yes")) {
+            score = score + 40;
+        }
+
+        if (distance > 10) {
+            score = score + 10;
+        }
+
+        if (score >= 80) {
+            tier = "Tier-1 High Priority";
+        } else if (score >= 40) {
+            tier = "Tier-2 Medium Priority";
+        } else {
+            tier = "Tier-3 Normal Priority";
+        }
+
+        System.out.println("Priority Score: " + score);
+        System.out.println("Tier: " + tier);
+
+        sc.close();
+    }
+}
+
+Day 5 - 
+ques /*
+16. Grid 90-Degree Clockwise Floor Plan Rotator
+
+Scenario:
+Architect Diya wants to rotate a square floor-plan grid by
+exactly 90 degrees clockwise.
+
+Given a 3 x 3 grid, rotate it clockwise without creating
+another matrix.
+
+Two-Step Rotation:
+1. Transpose the matrix by swapping rows and columns
+   across the main diagonal.
+2. Reverse each row from left to right.
+
+Problem Requirement:
+Rotate a 3 x 3 square grid 90 degrees clockwise in place
+and print all the rotated rows.
+
+Sample Input:
+Original Grid:
+1 2 3
+4 5 6
+7 8 9
+
+Sample Output:
+Rotated 90 Clockwise:
+[7, 4, 1]
+[8, 5, 2]
+[9, 6, 3]
+*/
+
+my sol-
+
+
+public class clockwisefloorplanrotator {
+    public static void main(String[] args) {
+
+        int[][] arr = {
+            {1, 2, 3},
+            {4, 5, 6},
+            {7, 8, 9}
+        };
+
+        // Step 1: Transpose the matrix
+        for (int i = 0; i < 3; i++) {
+            for (int j = i + 1; j < 3; j++) {
+
+                int temp = arr[i][j];
+                arr[i][j] = arr[j][i];
+                arr[j][i] = temp;
+            }
+        }
+
+        // Step 2: Reverse each row
+        for (int i = 0; i < 3; i++) {
+
+            int temp = arr[i][0];
+            arr[i][0] = arr[i][2];
+            arr[i][2] = temp;
+        }
+
+        // Step 3: Print rotated matrix
+        System.out.println("Rotated 90 Clockwise:");
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(arr[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+Day 5 
+ques 17 -
+/* Terrain Map Saddle-Point Lookout Spotter
+
+Scenario:
+Hiker Arjun searches a 3 x 3 elevation grid for a
+special lookout point called a Saddle Point.
+
+A Saddle Point is an element that is:
+1. The minimum value in its own row.
+2. The maximum value in its own column.
+
+Problem Requirement:
+Find the saddle point in a 3 x 3 grid using loops.
+Print the saddle point value along with its row and
+column position using 1-based indexing.
+
+If no saddle point exists, print "No Saddle Point Found".
+
+Sample Input:
+Grid:
+3  7  8
+9  11 13
+15 16 17
+
+Sample Output:
+Saddle Point: 15 at (Row 3, Col 1)
+*/
+my sol-
+package Day5;
+
+public class terrainmapspotter {
+    public static void main(String[] args) {
+
+        int[][] grid = {
+            {3, 7, 8},
+            {9, 11, 13},
+            {15, 16, 17}
+        };
+
+        boolean found = false;
+
+        for (int i = 0; i < 3; i++) {
+
+            int min = grid[i][0];
+            int col = 0;
+
+            // Find minimum in the row
+            for (int j = 0; j < 3; j++) {
+                if (grid[i][j] < min) {
+                    min = grid[i][j];
+                    col = j;
+                }
+            }
+
+            // Check maximum in the column
+            boolean isMax = true;
+
+            for (int j = 0; j < 3; j++) {
+                if (grid[j][col] > min) {
+                    isMax = false;
+                }
+            }
+
+            if (isMax) {
+                System.out.println("Saddle Point: " + min
+                        + " at (Row " + (i + 1)
+                        + ", Col " + (col + 1) + ")");
+                found = true;
+            }
+        }
+
+        if (found == false) {
+            System.out.println("No Saddle Point Found");
+        }
+    }
+}
+
+Day 5 
+ques 18 -
+/*
+Number Triangle Pascal Rows Builder (5 Rows)
+
+Scenario:
+Math teacher Anita wants to generate the first 5 rows
+of Pascal's Triangle.
+
+In Pascal's Triangle, every row starts and ends with 1.
+Each inner element is the sum of the two elements
+directly above it in the previous row.
+
+Rules:
+1. The first and last element of every row is 1.
+2. Every middle element is calculated as:
+   triangle[r][c] = triangle[r-1][c-1] + triangle[r-1][c]
+
+Problem Requirement:
+Generate and print the first 5 rows of Pascal's Triangle
+using a two-dimensional array and nested loops.
+
+Sample Input:
+Rows: 5
+
+Sample Output:
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+*/
+
+my sol - 
+package Day5;
+
+public class pascalrowbuilder {
+    public static void main(String[] args) {
+
+        int rows = 5;
+        int[][] arr = new int[rows][rows];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j <= i; j++) {
+
+                if (j == 0 || j == i) {
+                    arr[i][j] = 1;
+                } else {
+                    arr[i][j] = arr[i - 1][j - 1] + arr[i - 1][j];
+                }
+
+                System.out.print(arr[i][j] + " ");
+            }
+
+            System.out.println();
+        }
+    }
+}
 
 
 
